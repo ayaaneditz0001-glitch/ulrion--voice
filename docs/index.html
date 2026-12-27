@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ulrion Voice — Free Unlimited Text to Speech with Natural AI Voices</title>
+  <meta name="description" content="Turn any text into natural, human-like speech for free. 350 neural voices including Kokoro-82M and Edge Neural, plus in-browser AI that runs on your device. No sign-up required, no character billing.">
+  <meta name="theme-color" content="#07070c">
+  <meta property="og:title" content="Ulrion Voice — Free Natural Text to Speech">
+  <meta property="og:description" content="350 neural voices, in-browser AI fallback, WAV & MP3 downloads. Free, no sign-up, no character quotas.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='17' fill='url(%23g)'/%3E%3Cg fill='white'%3E%3Crect x='13' y='25' width='6' height='14' rx='3'/%3E%3Crect x='23' y='17' width='6' height='30' rx='3'/%3E%3Crect x='33' y='10' width='6' height='44' rx='3'/%3E%3Crect x='43' y='21' width='6' height='22' rx='3'/%3E%3C/g%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/styles.css?v=20261227a">
+</head>
+<body>
+
+  <!-- Ambient background -->
+  <div class="bg" aria-hidden="true">
+    <div class="bg-blob blob-1"></div>
+    <div class="bg-blob blob-2"></div>
+    <div class="bg-blob blob-3"></div>
+    <div class="bg-grid"></div>
+    <div class="bg-noise"></div>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="Ulrion Voice home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="30" height="30"><defs><linearGradient id="lg-brand" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#e879f9"/><stop offset="1" stop-color="#fb7185"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#lg-brand)"/><g fill="#fff"><rect x="13" y="25" width="6" height="14" rx="3"/><rect x="23" y="17" width="6" height="30" rx="3"/><rect x="33" y="10" width="6" height="44" rx="3"/><rect x="43" y="21" width="6" height="22" rx="3"/></g></svg>
+        </span>
+        <span class="brand-name">Ulrion Voice</span>
+        <span class="brand-tag">free to use</span>
+      </a>
+
+      <button id="nav-toggle" class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#studio">Studio</a>
+        <a href="guide.html">Guide</a>
+        <a href="#features">Features</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-right">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme" title="Switch theme">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.2 4.2l1.8 1.8M18 18l1.8 1.8M2 12h2.5M19.5 12H22M4.2 19.8 6 18M18 6l1.8-1.8"/></svg>
+        </button>
+        <div id="auth-area" class="auth-area" data-auth-state="loading">
+          <button id="auth-signin-btn" class="auth-signin" type="button" aria-label="Sign in" title="Sign in or create a free account" hidden>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+            <span>Sign in</span>
+          </button>
+          <div class="auth-user" id="auth-user" hidden>
+            <button type="button" id="auth-user-btn" class="auth-user-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="auth-menu" aria-label="Account menu" title="Account">
+              <span class="auth-avatar" id="auth-avatar" aria-hidden="true"></span>
+              <span class="auth-user-name" id="auth-user-label"></span>
+              <svg class="chev" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="auth-menu" id="auth-menu" role="menu" aria-label="Account" hidden>
+              <div class="auth-menu-head">
+                <span class="auth-avatar lg" id="auth-menu-avatar" aria-hidden="true"></span>
+                <div class="auth-menu-id">
+                  <b id="auth-menu-name"></b>
+                  <span id="auth-menu-email"></span>
+                  <em id="auth-menu-provider"></em>
+                </div>
+              </div>
+              <div class="auth-menu-verify" id="auth-verify-row" hidden>
+                <span>Your email isn’t verified yet. Check your inbox for the link.</span>
+                <button type="button" id="auth-resend" class="link-btn">Resend verification email</button>
+              </div>
+              <button type="button" id="auth-manage-btn" class="auth-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2.1-.27l-.13-.13a2 2 0 0 0-2.83 0l-.31.31a2 2 0 0 0 0 2.83l.13.13a2 2 0 0 1 .27 2.1l-.09.15a2 2 0 0 1-1.74 1H2a2 2 0 0 0-2 2v.44a2 2 0 0 0 2 2h.18a2 2 0 0 1 1.74 1l.09.15a2 2 0 0 1-.27 2.1l-.13.13a2 2 0 0 0 0 2.83l.31.31a2 2 0 0 0 2.83 0l.13-.13a2 2 0 0 1 2.1-.27l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2.1.27l.13.13a2 2 0 0 0 2.83 0l.31-.31a2 2 0 0 0 0-2.83l-.13-.13a2 2 0 0 1-.27-2.1l.09-.15a2 2 0 0 1 1.74-1H22a2 2 0 0 0 2-2v-.44a2 2 0 0 0-2-2h-.18a2 2 0 0 1-1.74-1l-.09-.15a2 2 0 0 1 .27-2.1l.13-.13a2 2 0 0 0 0-2.83l-.31-.31a2 2 0 0 0-2.83 0l-.13.13a2 2 0 0 1-2.1.27l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>
+                Account settings
+              </button>
+              <button type="button" id="auth-signout-btn" class="auth-menu-item" role="menuitem">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
+                Sign out
+              </button>
+            </div>
+          </div>
+        </div>
+        <button id="status-pill" class="status-pill" type="button" title="Cloud server status — click to configure">
+          <span id="status-dot" class="status-dot"></span>
+          <span id="status-text">Checking server…</span>
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Hero -->
+    <section class="hero container">
+      <p class="eyebrow reveal"><span class="eyebrow-spark">✦</span> Free account · Synced across devices · No character quotas</p>
+      <h1 class="reveal d1">Give your words a <span class="grad-text">voice.</span></h1>
+      <p class="lede reveal d2">Ulrion Voice turns any text into natural, human-like speech in seconds. Sign in free to sync your history and favourites across devices — with 350 neural voices, instant downloads and no character billing.</p>
+      <ul class="hero-chips reveal d3">
+        <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> No character quotas</li>
+        <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> 350 neural voices · 75+ languages</li>
+        <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> WAV &amp; MP3 downloads</li>
+        <li><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> History &amp; favourites synced</li>
+      </ul>
+    </section>
+
+    <!-- Auth gate (shown when signed out) -->
+    <section class="auth-gate container" id="auth-gate" aria-label="Sign in required">
+      <div class="auth-gate-card glass">
+        <div class="auth-gate-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10" width="14" height="11" rx="2.4"/><path d="M8 10V7a4 4 0 1 1 8 0v3"/><circle cx="12" cy="15.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <p class="eyebrow small">Free account</p>
+        <h2>Sign in to use the studio</h2>
+        <p class="auth-gate-copy">Create a free account to generate speech, save favourite voices, and sync your history across devices. It takes a moment — and your scripts/audio are never stored on our server.</p>
+        <div class="auth-gate-actions">
+          <button type="button" class="btn-primary" id="gate-signup-btn">Create free account</button>
+          <button type="button" class="btn-soft" id="gate-signin-btn">Sign in</button>
+        </div>
+        <button type="button" class="btn-google auth-gate-google" id="gate-google-btn">
+          <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+          <span>Continue with Google</span>
+        </button>
+        <p class="auth-gate-note">Free forever · No credit card · Your password never reaches Ulrion Voice</p>
+      </div>
+    </section>
+
+    <!-- Studio -->
+    <section class="studio container" id="studio" aria-label="Text to speech studio" hidden>
+      <div class="studio-card glass">
+        <div class="editor">
+          <label class="sr-only" for="text">Text to convert to speech</label>
+          <textarea id="text" maxlength="5000" spellcheck="true" placeholder="Type or paste anything here — an idea, a script, a whole article…"></textarea>
+          <div class="editor-foot">
+            <div class="editor-actions">
+              <button id="btn-sample" class="ghost-btn" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+                Sample text
+              </button>
+              <button id="btn-clear" class="ghost-btn" type="button">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/></svg>
+                Clear
+              </button>
+            </div>
+            <span class="counter" aria-live="off"><b id="char-count">0</b> / 5,000</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <!-- Engine -->
+          <div class="control engine-control">
+            <span class="control-label" id="engine-label">Speech engine</span>
+            <div class="segmented" id="engine-buttons" role="radiogroup" aria-labelledby="engine-label">
+              <button class="seg" type="button" role="radio" aria-checked="false" data-engine="cloud">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A6.5 6.5 0 0 0 5.4 8.6 4.2 4.2 0 0 0 6 17h11.5Z"/></svg>
+                Cloud server
+                <span class="seg-badge" id="cloud-badge" hidden>offline</span>
+              </button>
+              <button class="seg" type="button" role="radio" aria-checked="false" data-engine="neural">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12L13 2Z"/></svg>
+                In-browser AI
+              </button>
+              <button class="seg" type="button" role="radio" aria-checked="false" data-engine="device">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.5" width="14" height="19" rx="3"/><path d="M10 18.5h4"/></svg>
+                Device voices
+              </button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <!-- Voice -->
+            <div class="control voice-control">
+              <span class="control-label" id="voice-label">Voice</span>
+              <button id="voice-button" class="voice-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="voice-label voice-name voice-sub">
+                <span class="voice-avatar" id="voice-avatar" aria-hidden="true">HE</span>
+                <span class="voice-meta">
+                  <b id="voice-name">Heart</b>
+                  <small id="voice-sub">English (US) · Female</small>
+                </span>
+                <svg class="chev" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+              </button>
+
+              <div id="voice-pop" class="voice-pop" role="listbox" aria-label="Choose a voice" hidden></div>
+            </div>
+
+            <!-- Speed -->
+            <div class="control speed-control">
+              <label class="control-label" for="speed">Speed <output id="speed-value" for="speed">1.0×</output></label>
+              <input type="range" id="speed" min="0.5" max="2" step="0.05" value="1" aria-label="Speaking speed">
+              <div class="range-ticks" aria-hidden="true"><span>0.5×</span><span>1×</span><span>2×</span></div>
+            </div>
+          </div>
+
+          <!-- Pitch (device voices only) -->
+          <div class="control pitch-control" id="pitch-control" hidden>
+            <label class="control-label" for="pitch">Pitch <output id="pitch-value" for="pitch">1.0</output></label>
+            <input type="range" id="pitch" min="0" max="2" step="0.1" value="1" aria-label="Voice pitch">
+          </div>
+
+          <!-- Generate -->
+          <div class="generate-row">
+            <button id="btn-generate" class="btn-primary" type="button">
+              <span class="gen-idle">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></svg>
+                Generate speech
+              </span>
+              <span class="gen-busy" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <span id="gen-busy-text">Generating…</span>
+              </span>
+              <i class="progress-edge" aria-hidden="true"></i>
+            </button>
+            <button id="btn-cancel" class="btn-soft" type="button" hidden>Cancel</button>
+            <p class="hint" id="gen-hint">Press <kbd>Ctrl</kbd> + <kbd>Enter</kbd> to generate.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Error / notice -->
+      <div id="alert" class="alert" role="alert" hidden>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 8v5M12 16.5v.01"/></svg>
+        <span id="alert-text"></span>
+      </div>
+
+      <!-- Player -->
+      <div id="player-card" class="player-card glass" hidden>
+        <div class="player-head">
+          <div class="player-title">
+            <span class="player-avatar" id="player-avatar" aria-hidden="true">HE</span>
+            <div>
+              <b id="player-voice">Heart</b>
+              <small id="player-meta">English (US) · 0:00 · Cloud server</small>
+            </div>
+          </div>
+          <div class="player-head-actions">
+            <button id="btn-fav-player" class="btn-soft fav-btn" type="button" aria-pressed="false" title="Save this voice to favourites">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9A5.5 5.5 0 0 1 12 6.6 5.5 5.5 0 0 1 21.3 12c-2.3 4.6-9.3 9-9.3 9Z"/></svg>
+              <span id="fav-player-label">Favourite</span>
+            </button>
+            <button id="btn-download" class="btn-soft" type="button">
+              <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+              Download <span id="download-label">WAV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="wave-wrap" id="wave-wrap">
+          <canvas id="wave" aria-label="Audio waveform — click to seek"></canvas>
+        </div>
+
+        <div class="player-controls">
+          <button id="btn-play" class="play-btn" type="button" aria-label="Play">
+            <svg id="icon-play" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.52.85l11-6.8a1 1 0 0 0 0-1.7l-11-6.8A1 1 0 0 0 8 5.2Z"/></svg>
+            <svg id="icon-pause" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4.5" width="4.2" height="15" rx="1.4"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.4"/></svg>
+          </button>
+          <span class="time" id="time-current">0:00</span>
+          <input type="range" id="seek" class="seek" min="0" max="1000" step="1" value="0" aria-label="Seek">
+          <span class="time" id="time-total">0:00</span>
+        </div>
+      </div>
+
+      <!-- Recent generations -->
+      <div id="recent" class="recent glass" hidden>
+        <div class="recent-head">
+          <div class="recent-head-left">
+            <span class="control-label">Recent generations</span>
+            <span id="history-sync-badge" class="sync-badge" hidden>Synced</span>
+          </div>
+          <button id="btn-clear-recent" class="ghost-btn" type="button">Clear</button>
+        </div>
+        <ul id="recent-list" class="recent-list"></ul>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section container" id="features">
+      <div class="section-head">
+        <p class="eyebrow small">Why Ulrion Voice</p>
+        <h2>Everything a voice studio should be.<br><span class="muted-strong">Nothing it shouldn’t.</span></h2>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card glass">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c-2-2.7-4-4-6-4a4 4 0 0 0 0 8c2 0 4-1.3 6-4Zm0 0c2-2.7 4-4 6-4a4 4 0 0 1 0 8c-2 0-4-1.3-6-4Z"/></svg>
+          </span>
+          <h3>No character quotas</h3>
+          <p>No accounts, no per-character billing and no watermarks. The free cloud server handles the heavy lifting; if it’s asleep, Kokoro runs in your browser or your device’s voices take over — so the studio keeps working.</p>
+        </article>
+        <article class="feature-card glass">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 13.9 8.6 19.5 10.5 13.9 12.4 12 18 10.1 12.4 4.5 10.5 10.1 8.6 12 3Z"/><path d="M19 15.5v4M17 17.5h4"/><path d="M5 3.5v3M3.5 5h3"/></svg>
+          </span>
+          <h3>Natural AI voices</h3>
+          <p>41 open-source Kokoro-82M voices plus 300+ Microsoft Edge Neural voices across 75+ languages — from crisp narration to multilingual and expressive voices.</p>
+        </article>
+        <article class="feature-card glass">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>
+          </span>
+          <h3>Keep every audio file</h3>
+          <p>Download a clean 24 kHz WAV (Kokoro) or MP3 (Edge Neural) of any generation — ready for AI videos, podcasts, e-learning, games and prototypes.</p>
+        </article>
+        <article class="feature-card glass">
+          <span class="feature-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8 7.5 9.5 4.3-1.5 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2.2 2.2L15 10.4"/></svg>
+          </span>
+          <h3>Private by design</h3>
+          <p>Your account stores only what's needed for sync (favourites and history metadata). Text is turned into audio in memory and never stored on the TTS server; audio stays on your device.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="section container" id="how">
+      <div class="section-head">
+        <p class="eyebrow small">How it works</p>
+        <h2>From text to speech in <span class="grad-text">three steps.</span></h2>
+      </div>
+      <ol class="steps">
+        <li class="step glass">
+          <span class="step-num">01</span>
+          <h3>Write or paste your text</h3>
+          <p>Up to 5,000 characters per generation. Hit <em>Sample text</em> if you need a little inspiration.</p>
+        </li>
+        <li class="step glass">
+          <span class="step-num">02</span>
+          <h3>Pick a voice &amp; pace</h3>
+          <p>Choose from 41 Kokoro voices plus 300+ Edge Neural voices across 75+ languages, then fine-tune speed from 0.5× to 2×.</p>
+        </li>
+        <li class="step glass">
+          <span class="step-num">03</span>
+          <h3>Generate, listen, download</h3>
+          <p>Press Generate for instant playback, then download the WAV or MP3. No character quota — just free hosting limits when the cloud server is asleep. Your history and favourites sync to your account.</p>
+        </li>
+      </ol>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section container" id="faq">
+      <div class="section-head">
+        <p class="eyebrow small">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item glass" open>
+          <summary>Is Ulrion Voice really free and unlimited?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>There are no accounts, no credit card and no per-character billing; Kokoro is open source and the in-browser engine runs on your own device with no quota. The free cloud server, however, runs on a free GitHub Codespaces allowance (it sleeps when unused and has a monthly core-hour quota). When it’s asleep or out of quota, the site falls back to running Kokoro in your browser or your device voices, so there is no payment wall — just free-hosting limits on the cloud server.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>What are the three engines?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body">
+            <p><b>Cloud server</b> — best for phones and low-power devices. It serves 41 open-source Kokoro voices (WAV) plus ~300 Microsoft Edge Neural voices (MP3) across 75+ languages, streamed by the backend through the open-source <code>edge-tts</code> client.</p>
+            <p><b>In-browser AI</b> — Kokoro runs entirely on your device using WebAssembly. The first run downloads a ~90 MB model (cached afterwards); it needs no server at all and includes 28 English voices.</p>
+            <p><b>Device voices</b> — instantly uses the speech voices built into your operating system. Works offline and starts in milliseconds, but the voices sound more robotic and can’t be downloaded.</p>
+          </div>
+        </details>
+        <details class="faq-item glass">
+          <summary>Are the Edge Neural voices official, and can I use them in videos?</summary>
+          <div class="faq-body"><p>The Edge Neural voices come from Microsoft’s consumer Edge “read aloud” service through the unofficial open-source <code>edge-tts</code> client — they are free to try, but not an official API, so availability, voice names and rate limits can change without notice. For personal and hobby AI videos they’re a great free ElevenLabs-style upgrade, especially the <b>★ Top</b> multilingual voices. For commercial or monetized productions, check Microsoft’s terms or use a licensed service (Azure Speech has a free monthly tier); Kokoro voices are Apache-2.0 and safe for commercial use. Server owners can set <code>EDGE_TTS_ENABLED=0</code> to serve Kokoro only.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>Why does the first cloud request sometimes take a while?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Free hosting puts the server to sleep when nobody has used it for a while. The first request wakes it up, which can take up to a minute. Ulrion Voice shows a “waking the server” message while it waits, and everything after that is fast.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>Do I need an account to use Ulrion Voice?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Yes — a free account is required to use the studio. This lets Ulrion Voice sync your recent generations and favourite voices across devices. Sign in with <b>Continue with Google</b> or create a free email account in seconds. Your password is handled entirely by Google Firebase Authentication and never reaches the Ulrion Voice server.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>What gets synced across devices?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>When you’re signed in, your <b>favourite voices</b> and your <b>recent generation history</b> (text, voice, engine and settings) sync to your account so they’re available when you sign in on another device. The actual audio files stay on the device where they were generated — you can regenerate them from history with one click. You can clear your history at any time.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>Do you store my text or audio?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Audio is never stored on our servers — it’s generated in memory and delivered to your browser. Your text is held in memory only while being synthesized. If you sign in, Firebase stores your account basics (email, display name, Google profile photo if you use Google) and, for sync, your saved favourites and recent generation metadata (text/voice/settings) in your private Firestore account record. You can delete your account and synced data from <b>Account settings</b>.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>Can I use the generated audio commercially?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p><b>Kokoro voices: yes.</b> The Kokoro-82M model weights are Apache-2.0 licensed, so speech you generate with Kokoro — on the cloud server or in your browser — is yours to use in videos, podcasts, apps and products. <b>Edge Neural voices:</b> those are synthesized by Microsoft’s consumer Edge read-aloud service via an unofficial client, so they’re great for trying and for personal projects, but for commercial or monetized use rely on Kokoro or a licensed provider.</p></div>
+        </details>
+        <details class="faq-item glass">
+          <summary>Can I host my own Ulrion Voice server?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="faq-body"><p>Absolutely. The <code>backend/</code> folder is a complete FastAPI Docker app that deploys to Hugging Face Spaces (free CPU tier), Render, Fly.io, any VPS, or your own machine. Once it’s running, click the engine status pill in the top-right corner and paste your server URL.</p></div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark small" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="22" height="22"><defs><linearGradient id="lg-foot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a78bfa"/><stop offset=".5" stop-color="#e879f9"/><stop offset="1" stop-color="#fb7185"/></linearGradient></defs><rect width="64" height="64" rx="17" fill="url(#lg-foot)"/><g fill="#fff"><rect x="13" y="25" width="6" height="14" rx="3"/><rect x="23" y="17" width="6" height="30" rx="3"/><rect x="33" y="10" width="6" height="44" rx="3"/><rect x="43" y="21" width="6" height="22" rx="3"/></g></svg>
+        </span>
+        <div>
+          <b>Ulrion Voice</b>
+          <p>Free text to speech with Kokoro-82M + Edge Neural voices. No accounts, no character quotas.</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="#studio">Studio</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://ayaaneditz0001-glitch.github.io/ayan_portfolio_/" target="_blank" rel="noopener">Portfolio ↗</a>
+        <a id="footer-api" href="#" target="_blank" rel="noopener" hidden>API docs</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Server settings dialog -->
+  <dialog id="server-dialog" class="dialog" aria-labelledby="server-dialog-title">
+    <form id="server-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <div class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 0 0 .4-9A6.5 6.5 0 0 0 5.4 8.6 4.2 4.2 0 0 0 6 17h11.5Z"/></svg>
+        </div>
+        <div>
+          <h3 id="server-dialog-title">Cloud server</h3>
+          <p>Connect Ulrion Voice to your own backend for remote neural voices.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-server-x" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <label class="field">
+        <span>Server URL</span>
+        <input id="server-url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://your-space.hf.space">
+        <small>Your Ulrion Voice backend URL, without a trailing slash. Hosted sites must use <code>https://</code>.</small>
+      </label>
+
+      <label class="field">
+        <span>API key <em>(only if your server requires one)</em></span>
+        <input id="server-key" type="password" autocomplete="off" spellcheck="false" placeholder="Optional">
+      </label>
+
+      <p id="server-result" class="server-result" role="status" aria-live="polite" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-server-clear" class="btn-soft">Remove server</button>
+        <span class="spacer"></span>
+        <button type="button" id="btn-server-close" class="btn-soft">Cancel</button>
+        <button type="submit" id="btn-server-save" class="btn-primary small">
+          <span class="gen-idle">Test &amp; save</span>
+          <span class="gen-busy" hidden><span class="spinner" aria-hidden="true"></span> Testing…</span>
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Account settings dialog -->
+  <dialog id="account-dialog" class="dialog account-dialog" aria-labelledby="account-title">
+    <div id="account-form" class="account-form">
+      <div class="dialog-head">
+        <div class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 1-2.1-.27l-.13-.13a2 2 0 0 0-2.83 0l-.31.31a2 2 0 0 0 0 2.83l.13.13a2 2 0 0 1 .27 2.1l-.09.15a2 2 0 0 1-1.74 1H2a2 2 0 0 0-2 2v.44a2 2 0 0 0 2 2h.18a2 2 0 0 1 1.74 1l.09.15a2 2 0 0 1-.27 2.1l-.13.13a2 2 0 0 0 0 2.83l.31.31a2 2 0 0 0 2.83 0l.13-.13a2 2 0 0 1 2.1-.27l.15.09a2 2 0 0 1 1 1.74V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 1 2.1.27l.13.13a2 2 0 0 0 2.83 0l.31-.31a2 2 0 0 0 0-2.83l-.13-.13a2 2 0 0 1-.27-2.1l.09-.15a2 2 0 0 1 1.74-1H22a2 2 0 0 0 2-2v-.44a2 2 0 0 0-2-2h-.18a2 2 0 0 1-1.74-1l-.09-.15a2 2 0 0 1 .27-2.1l.13-.13a2 2 0 0 0 0-2.83l-.31-.31a2 2 0 0 0-2.83 0l-.13.13a2 2 0 0 1-2.1.27l-.15-.09a2 2 0 0 1-1-1.74V4a2 2 0 0 0-2-2Z"/><circle cx="12" cy="12" r="3"/></svg>
+        </div>
+        <div>
+          <h3 id="account-title">Account settings</h3>
+          <p>Manage your profile, password, and synced data.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-account-x" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="account-profile">
+        <span class="auth-avatar lg" id="account-avatar" aria-hidden="true"></span>
+        <div class="account-profile-meta">
+          <b id="account-name-display"></b>
+          <span id="account-email-display"></span>
+          <em id="account-provider-display" class="account-provider"></em>
+        </div>
+      </div>
+      <div class="auth-menu-verify" id="account-verify-row" hidden>
+        <span>Your email isn’t verified yet. Check your inbox for the link.</span>
+        <button type="button" id="account-resend" class="link-btn">Resend verification email</button>
+      </div>
+
+      <div class="account-section">
+        <label class="field">
+          <span>Display name</span>
+          <input id="account-name-input" type="text" maxlength="60" placeholder="Your name" autocomplete="name">
+        </label>
+        <div class="account-section-actions">
+          <button type="button" class="btn-soft small" id="btn-account-save-name">Save name</button>
+        </div>
+        <p id="account-name-msg" class="server-result" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="account-section" id="account-password-section">
+        <p class="account-section-title">Change password</p>
+        <label class="field">
+          <span>Current password</span>
+          <input id="account-current-password" type="password" autocomplete="current-password" placeholder="Current password">
+        </label>
+        <label class="field">
+          <span>New password</span>
+          <input id="account-new-password" type="password" autocomplete="new-password" placeholder="At least 6 characters" minlength="6">
+        </label>
+        <div class="account-section-actions">
+          <button type="button" class="btn-soft small" id="btn-account-save-pw">Update password</button>
+        </div>
+        <p id="account-pw-msg" class="server-result" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <p id="account-google-note" class="account-note" hidden>You're signed in with Google. Your password and sign-in security are managed by your Google account.</p>
+
+      <div class="account-section danger">
+        <p class="account-section-title">Danger zone</p>
+        <p class="account-note">Deleting your account removes your sign-in and synced history/favourites. Audio you already downloaded stays on your device.</p>
+        <div class="account-section-actions">
+          <button type="button" class="btn-danger small" id="btn-account-delete">Delete account</button>
+          <span class="spacer"></span>
+          <button type="button" class="btn-soft small" id="btn-account-signout">Sign out</button>
+        </div>
+        <p id="account-delete-msg" class="server-result" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-account-close" class="btn-soft">Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Account dialog -->
+  <dialog id="auth-dialog" class="dialog auth-dialog" aria-labelledby="auth-title" aria-describedby="auth-subtitle">
+    <form id="auth-form" novalidate>
+      <div class="dialog-head">
+        <div class="dialog-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+        </div>
+        <div>
+          <h3 id="auth-title">Sign in to Ulrion Voice</h3>
+          <p id="auth-subtitle">Welcome back — sign in to your free account.</p>
+        </div>
+        <button type="button" class="icon-btn" id="btn-auth-x" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="auth-tabs" role="tablist" aria-label="Account mode">
+        <button type="button" class="auth-tab active" id="auth-tab-signin" role="tab" aria-selected="true" aria-controls="auth-form" data-mode="signin">Sign in</button>
+        <button type="button" class="auth-tab" id="auth-tab-signup" role="tab" aria-selected="false" aria-controls="auth-form" data-mode="signup">Create account</button>
+      </div>
+
+      <button type="button" class="btn-google" id="btn-google">
+        <svg viewBox="0 0 48 48" width="18" height="18" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.2 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.3 35.1 26.8 36 24 36c-5.3 0-9.7-3.4-11.3-8.1l-6.6 5.1C9.6 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span>Continue with Google</span>
+      </button>
+
+      <div class="auth-divider"><span>or continue with email</span></div>
+
+      <label class="field">
+        <span>Email</span>
+        <input id="auth-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" autocapitalize="off" placeholder="you@example.com" required>
+      </label>
+
+      <label class="field">
+        <span id="auth-password-label">Password</span>
+        <div class="auth-pw">
+          <input id="auth-password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required minlength="6">
+          <button type="button" class="auth-pw-toggle" id="auth-pw-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+        </div>
+      </label>
+
+      <p class="auth-hint" id="auth-password-hint" hidden>Use at least 6 characters.</p>
+      <div class="auth-row">
+        <button type="button" class="link-btn" id="btn-forgot">Forgot password?</button>
+      </div>
+
+      <p id="auth-message" class="server-result" role="status" aria-live="polite" hidden></p>
+
+      <div class="dialog-actions">
+        <button type="button" id="btn-auth-close" class="btn-soft">Cancel</button>
+        <span class="spacer"></span>
+        <button type="submit" id="btn-auth-submit" class="btn-primary small">
+          <span class="gen-idle" id="auth-submit-label">Sign in</span>
+          <span class="gen-busy" id="auth-submit-busy" hidden><span class="spinner" aria-hidden="true"></span> <span id="auth-busy-text">Signing in…</span></span>
+        </button>
+      </div>
+
+      <p class="auth-fine">Sign-in is secured by Google Firebase Authentication. Ulrion Voice never sees or stores your password.</p>
+    </form>
+  </dialog>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Audio output -->
+  <audio id="audio" preload="auto"></audio>
+
+  <script src="assets/config.js?v=20261227a"></script>
+  <script>
+    (function(){
+      var key='ulrion.theme';
+      function apply(t){
+        document.body.setAttribute('data-theme', t);
+        var btn=document.getElementById('theme-toggle');
+        if(btn){ btn.setAttribute('aria-label', t==='light' ? 'Switch to dark theme' : 'Switch to light theme'); btn.title = t==='light' ? 'Switch to dark theme' : 'Switch to light theme'; }
+        var meta=document.querySelector('meta[name="theme-color"]');
+        if(meta) meta.setAttribute('content', t==='light' ? '#f7f4ff' : '#07070c');
+      }
+      var saved='dark';
+      try { saved = localStorage.getItem(key) || 'dark'; } catch(e) {}
+      if(saved!=='light' && saved!=='dark') saved='dark';
+      apply(saved);
+      document.addEventListener('DOMContentLoaded', function(){
+        var navBtn=document.getElementById('nav-toggle');
+        var nav=document.getElementById('nav-links');
+        if(navBtn && nav){
+          navBtn.addEventListener('click', function(){
+            var open = nav.classList.toggle('open');
+            navBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); navBtn.setAttribute('aria-expanded','false'); }); });
+          document.addEventListener('click', function(e){ if(!nav.classList.contains('open')) return; if(nav.contains(e.target) || navBtn.contains(e.target)) return; nav.classList.remove('open'); navBtn.setAttribute('aria-expanded','false'); });
+        }
+        var btn=document.getElementById('theme-toggle');
+        if(!btn) return;
+        btn.addEventListener('click', function(){
+          var next = (document.body.getAttribute('data-theme')==='light') ? 'dark' : 'light';
+          try { localStorage.setItem(key, next); } catch(e) {}
+          apply(next);
+        });
+      });
+    })();
+  </script>
+  <script src="assets/app.js?v=20261227a"></script>
+  <script type="module" src="assets/auth.js?v=20261227a"></script>
+</body>
+</html>
